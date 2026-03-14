@@ -71,12 +71,12 @@ def one_string_def : 1 = "" := rfl
 instance : MulOneClass String where
  one := ""
  one_mul _ := rfl
- mul_one x := String.append_empty x
+ mul_one _ := String.append_empty
 
 
 instance : Monoid String where
  mul x y := x.append y
- mul_assoc x y z := String.append_assoc x y z
+ mul_assoc x y z := String.append_assoc
  one := ""
  one_mul x := rfl
  mul_one x := by simp

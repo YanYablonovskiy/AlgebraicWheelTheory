@@ -166,9 +166,11 @@ instance involutionMonoid : InvolutionMonoid (MStar α) where
  star_involutive x := Quotient.inductionOn x (fun _ ↦ rfl)
  star_mul x y := Quotient.inductionOn₂ x y (fun a b ↦ Quotient.sound (by simp [mul_comm]) )
 
+#check Quotient.lift
+
 noncomputable
-def φ : InvolutionMonoidHom (MStar α) N where
- toFun x := (ϕ x.out.1)*(ϕ x.out.2)⋆
+instance φ : InvolutionMonoidHom (MStar α) N where
+ toFun x := x.lift (fun (a,b) ↦ (ϕ a)*(ϕ b)⋆) (sorry)
  map_mul' := sorry
  invol_hom := sorry
 

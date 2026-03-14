@@ -66,7 +66,7 @@ attribute [simp] inv_wDiv wDiv_mul add_mul_wDiv zero_mul_zero div_add_zero wDiv_
 
 /-- We have that `wDiv 1` is one, in general
 -/
-@[simp, grind]
+@[simp]
 lemma wdiv_one : \ₐ1 = (1:α) := by
   calc  \ₐ 1 = (1:α)* \ₐ 1 := by simp
           _   = \ₐ\ₐ 1 * \ₐ 1 := by simp
@@ -76,7 +76,7 @@ lemma wdiv_one : \ₐ1 = (1:α) := by
 
 /-- For any two terms `a b :α` with `[Wheel α]` , we have that `0*a + 0*b = 0*a*b`.
 -/
-@[simp, grind]
+@[simp]
 lemma zero_mul_add : ∀a b: α, 0*a + 0*b = 0*a*b := by
  intro a b
  rw [add_comm,←right_mul_distrib' 0 a b]
@@ -85,14 +85,14 @@ lemma zero_mul_add : ∀a b: α, 0*a + 0*b = 0*a*b := by
 /-- For any `a :α` and `[Wheel α]` , `(0* \ₐ 0)*a = 0* \ₐ 0`. Morally, this is like
 saying infinity times anything is infinity, complementing the axiom `wDiv_zero_add`.
 -/
-@[simp, grind]
+@[simp]
 lemma zero_wdiv_mul : ∀a: α, (0* \ₐ 0)*a = 0* \ₐ 0 := by
   intro a
   rw [←zero_mul_add,wDiv_zero_add]
 
 /-- For any `a :α` and `[Wheel α]` , `a*\ₐa = 1 + 0*(a*\ₐa)` .
 -/
-@[simp, grind]
+@[simp]
 lemma wdiv_self : ∀a: α, a*\ₐa = 1 + 0*(a*\ₐa) := by
   intro a
   have := add_mul_wDiv 0 (a:α) 1
@@ -100,8 +100,8 @@ lemma wdiv_self : ∀a: α, a*\ₐa = 1 + 0*(a*\ₐa) := by
   nth_rw 1 [this]
   rw [add_comm _ 1,add_assoc]
   suffices h: 0 * \ₐa + 0 * a = 0 * (a * \ₐa) by rw [h]
-  simp
-  rw [mul_assoc,mul_comm _ a]
+  simp only [zero_mul_add]
+  rw [mul_assoc, mul_comm _ a]
 
 /-- Defining the map from Wheels to its largest contained Semirings -/
 @[reducible]
@@ -429,7 +429,7 @@ lemma isUnit_div_eq_inv_add (c : αˣ) : \ₐ↑c = c⁻¹ + (0:α)*↑c*\ₐ↑
 /-- If `x : (𝓡 α)` is `\ₐ`-invertible , then it is also part of (𝓢 α) -/
 @[reducible]
 def isUnit_wdiv_coe (x : (𝓡 α)ˣ) (hinv : x⁻¹ = \ₐ(x : α)) : (𝓢 α) := by
- refine ⟨ x, ⟨(x:𝓡 α).prop,?_⟩⟩
+ refine ⟨ x, ⟨(x:𝓡 α).prop, ?_⟩⟩
  calc (0:α) * \ₐ↑↑x = (0*(↑x)) * \ₐ↑↑x := by rw [(x:𝓡 α).prop]
  _ = 0 * (↑↑x * ↑↑x⁻¹) := by rw [mul_assoc,←hinv]
  _ = 0*↑↑(x*x⁻¹) := by rfl
